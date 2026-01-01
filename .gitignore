@@ -1,0 +1,31 @@
+# Custom nodes (installed separately)
+custom_nodes/
+
+# Model files
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# Cache
+.cache/
+
+# Output
+output/
+*.png
+*.jpg
+*.jpeg
+
+# Models directory
+models/
+
+# Input files
+input/
+
+# Split files
+split_files/
+
+# Python
+__pycache__/
+*.pyc

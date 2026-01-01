@@ -1,0 +1,25 @@
+services:
+  comfyui:
+    build: .
+    ports:
+      - "8188:8188"
+    volumes:
+      - ./models:/workspace/ComfyUI/models
+      - ./output:/workspace/ComfyUI/output
+      - ./input:/workspace/ComfyUI/input
+      - ./custom_nodes:/workspace/ComfyUI/custom_nodes
+    command: >
+      bash -c "
+        mkdir -p user/__manager &&
+        echo '[default]' > user/__manager/config.ini &&
+        echo 'security_level = weak' >> user/__manager/config.ini &&
+        [ -d custom_nodes/ComfyUI-Manager ] || git clone https://github.com/Comfy-Org/ComfyUI-Manager.git custom_nodes/ComfyUI-Manager &&
+        python main.py --listen 0.0.0.0
+      "
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
